@@ -1,0 +1,61 @@
+{
+  "item": {
+    "id": "com.velabench.perf",
+    "restype": "quick_app",
+    "name": "性能测试",
+    "description": "# 性能测试（Vela Perf Bench）v2.0.0\n\n一款面向小米手环系列的**纯 RPK、纯离线、免表盘直装**性能测试与硬件自检工具。严守 Vela 公开沙箱 API 边界，仅使用 8 项通用安全接口（无网络、无账号、无后台驻留、不读取隐私数据）。\n\n## 适配设备\n- **小米手环 9 / 9 Pro / 10 / 10 Pro / 11**（同一安装包自动适配 `192×490`、`212×520`、`336×480`）\n- 同时内置宽屏手表（`432×514`）与圆屏手表（`466×466`）安全边距档位\n\n## 核心功能（16 大类 · 90 项校验子项 · 32 页）\n- **一键跑分与评级**：16 大类加权合成总分与 S/A/B/C/D 评级，支持快速（1 次）与标准（3 轮中位数）模式、随时中断与动态剩余时间估算。\n- **自定义跑分与预设**：内置「快速 / 均衡 / 完整 / 存储专项 / 图形+定时 / 加密+物理」6 套预设，支持持久化收藏个人常用组合。\n- **全维度基准测试**：\n  - **CPU（8 项）**：浮点、整数、分支、素数筛、BigInt、Machin π、递归 Fib、TEA 加密\n  - **图形 FPS（1 项）**：16/32/48 粒子纯 UI 帧率，输出均帧、1% Low、p50–p99、σ、掉帧率与卡顿率\n  - **软件光栅（4 项）**：独立纯 JS 填充率、混合、纹理采样与抗锯齿（精确校验和验证）\n  - **存储 I/O（6 项 + 曲线）**：顺序读写、16K 全字节校验、随机小块、元数据、KV 往返校验，另含二次确认的 `1KB–1MB` 块大小稳定性曲线（`avg/p95/max ms`，结束自动清理）\n  - **加密签名（4 项 · 2.0 新增）**：纯 JS `ChaCha20`、`HMAC-SHA256`、`AES-128`、`PBKDF2`（RFC/FIPS 向量与往返校验）\n  - **物理编码（4 项 · 2.0 新增）**：32 体引力模拟、128 节点 UI 弹簧、3D 光线-球体求交、`Huffman` 位打包与无损解码\n  - **矩阵/DSP（6 项）**：GEMM、向量、卷积、DFT、FIR/IIR 滤波、1D Kalman 滤波\n  - **内存带宽（9 项）** / **算法内核（8 项，含 A* 与 9×9 数独）** / **参考测试（8 项）** / **JS 负载（10 项，含 KMP 与 Trie）** / **数据解析（6 项，含 JSON Schema 与 INI）** / **哈希编码（5 项）** / **数据压缩（4 项）** / **分配/GC（4 项）** / **定时调度（3 项）**\n- **详细报告与 A/B 历史对比**：\n  - 独立展示运行质量与稳定性（起止电量差、充电变化、切后台标记、3 轮 `min/max/σ/CV%`）\n  - 支持任意勾选两条历史记录进行逐项 A/B 差值与涨跌百分比对比，并校验 `score_version` 是否一致\n  - 支持导出纯文本报告到应用私有沙箱目录 `internal://files/vpb_report_latest.txt`\n- **硬件与能力自检**：\n  - **触摸与显示**：坐标/报点率/40 点滑动轨迹、九宫格热区 + 四边死区打卡、11 种显示图案（6 纯色 + 灰阶梯级 + RGB 渐变带 + 棋盘格）及亮度联动（退出自动还原）\n  - **公开 API 能力探测矩阵**：检测存储容量、`writeArrayBuffer`、亮度、振动、三件套传感器、`BigInt`、`performance.now` 在当前固件的“支持 / 回退 / 不支持”状态\n  - **外设 / 传感器 / 实时监控 / 稳定性测试**\n\n## v2.0.0 更新日志\n- 新增第 15 大类「加密签名」与第 16 大类「物理编码」\n- 新增 `9×9 数独`、`Prefix Trie`、`Kalman 滤波`、`INI 解析` 4 项纯 JS 校验内核\n- 修复多轮聚合丢 `0` 值、电量制式归一化、报告 `undefined` 展示、传感器超时误标、触摸轨迹回绕、自检并发探测等多项 Bug\n\n## 声明与边界\n- 本应用为**纯 RPK 沙箱工具**，所有得分均为**相对合成参考分**（受温度、后台任务、固件版本影响），非官方硬件跑分。\n- 不支持也不虚构 CPU/GPU 频率、温度、进程内存、心率/计步、超频调频等无公开 API 的能力。\n- 开发者：`@Rubbish` ｜ 页面设计参考：`@无源流沙`",
+    "preview": [
+      "media/preview_1_home.webp",
+      "media/preview_3_crypto_physics.webp",
+      "media/preview_2_report_ab.webp",
+      "media/preview_4_hardware_probe.webp"
+    ],
+    "icon": "media/logo.png",
+    "cover": "media/cover_1500x1000_3x2.webp",
+    "author": [
+      {
+        "name": "Rubbish",
+        "bindABAccount": true
+      }
+    ]
+  },
+  "links": [],
+  "downloads": {
+    "xmb10": {
+      "version": "2.0.1",
+      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
+      "versionCode": 201
+    },
+    "xmb10nfc": {
+      "version": "2.0.1",
+      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
+      "versionCode": 201
+    },
+    "xmb10p": {
+      "version": "2.0.1",
+      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
+      "versionCode": 201
+    },
+    "xmb11": {
+      "version": "2.0.1",
+      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
+      "versionCode": 201
+    },
+    "xmb11nfc": {
+      "version": "2.0.1",
+      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
+      "versionCode": 201
+    },
+    "xmb9": {
+      "version": "2.0.1",
+      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
+      "versionCode": 201
+    },
+    "xmb9p": {
+      "version": "2.0.1",
+      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
+      "versionCode": 201
+    }
+  },
+  "ext": {}
+}
