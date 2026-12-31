@@ -1,17 +1,17 @@
 {
   "item": {
-    "id": "com.velabench.perf",
+    "id": "com.rubbish.perf_bench",
     "restype": "quick_app",
     "name": "性能测试",
-    "description": "# 性能测试（Vela Perf Bench）v2.0.0\n\n一款面向小米手环系列的**纯 RPK、纯离线、免表盘直装**性能测试与硬件自检工具。严守 Vela 公开沙箱 API 边界，仅使用 8 项通用安全接口（无网络、无账号、无后台驻留、不读取隐私数据）。\n\n## 适配设备\n- **小米手环 9 / 9 Pro / 10 / 10 Pro / 11**（同一安装包自动适配 `192×490`、`212×520`、`336×480`）\n- 同时内置宽屏手表（`432×514`）与圆屏手表（`466×466`）安全边距档位\n\n## 核心功能（16 大类 · 90 项校验子项 · 32 页）\n- **一键跑分与评级**：16 大类加权合成总分与 S/A/B/C/D 评级，支持快速（1 次）与标准（3 轮中位数）模式、随时中断与动态剩余时间估算。\n- **自定义跑分与预设**：内置「快速 / 均衡 / 完整 / 存储专项 / 图形+定时 / 加密+物理」6 套预设，支持持久化收藏个人常用组合。\n- **全维度基准测试**：\n  - **CPU（8 项）**：浮点、整数、分支、素数筛、BigInt、Machin π、递归 Fib、TEA 加密\n  - **图形 FPS（1 项）**：16/32/48 粒子纯 UI 帧率，输出均帧、1% Low、p50–p99、σ、掉帧率与卡顿率\n  - **软件光栅（4 项）**：独立纯 JS 填充率、混合、纹理采样与抗锯齿（精确校验和验证）\n  - **存储 I/O（6 项 + 曲线）**：顺序读写、16K 全字节校验、随机小块、元数据、KV 往返校验，另含二次确认的 `1KB–1MB` 块大小稳定性曲线（`avg/p95/max ms`，结束自动清理）\n  - **加密签名（4 项 · 2.0 新增）**：纯 JS `ChaCha20`、`HMAC-SHA256`、`AES-128`、`PBKDF2`（RFC/FIPS 向量与往返校验）\n  - **物理编码（4 项 · 2.0 新增）**：32 体引力模拟、128 节点 UI 弹簧、3D 光线-球体求交、`Huffman` 位打包与无损解码\n  - **矩阵/DSP（6 项）**：GEMM、向量、卷积、DFT、FIR/IIR 滤波、1D Kalman 滤波\n  - **内存带宽（9 项）** / **算法内核（8 项，含 A* 与 9×9 数独）** / **参考测试（8 项）** / **JS 负载（10 项，含 KMP 与 Trie）** / **数据解析（6 项，含 JSON Schema 与 INI）** / **哈希编码（5 项）** / **数据压缩（4 项）** / **分配/GC（4 项）** / **定时调度（3 项）**\n- **详细报告与 A/B 历史对比**：\n  - 独立展示运行质量与稳定性（起止电量差、充电变化、切后台标记、3 轮 `min/max/σ/CV%`）\n  - 支持任意勾选两条历史记录进行逐项 A/B 差值与涨跌百分比对比，并校验 `score_version` 是否一致\n  - 支持导出纯文本报告到应用私有沙箱目录 `internal://files/vpb_report_latest.txt`\n- **硬件与能力自检**：\n  - **触摸与显示**：坐标/报点率/40 点滑动轨迹、九宫格热区 + 四边死区打卡、11 种显示图案（6 纯色 + 灰阶梯级 + RGB 渐变带 + 棋盘格）及亮度联动（退出自动还原）\n  - **公开 API 能力探测矩阵**：检测存储容量、`writeArrayBuffer`、亮度、振动、三件套传感器、`BigInt`、`performance.now` 在当前固件的“支持 / 回退 / 不支持”状态\n  - **外设 / 传感器 / 实时监控 / 稳定性测试**\n\n## v2.0.0 更新日志\n- 新增第 15 大类「加密签名」与第 16 大类「物理编码」\n- 新增 `9×9 数独`、`Prefix Trie`、`Kalman 滤波`、`INI 解析` 4 项纯 JS 校验内核\n- 修复多轮聚合丢 `0` 值、电量制式归一化、报告 `undefined` 展示、传感器超时误标、触摸轨迹回绕、自检并发探测等多项 Bug\n\n## 声明与边界\n- 本应用为**纯 RPK 沙箱工具**，所有得分均为**相对合成参考分**（受温度、后台任务、固件版本影响），非官方硬件跑分。\n- 不支持也不虚构 CPU/GPU 频率、温度、进程内存、心率/计步、超频调频等无公开 API 的能力。\n- 开发者：`@Rubbish` ｜ 页面设计参考：`@无源流沙`",
+    "description": "# 性能测试 v2.5.2\n\n面向小米手环的**纯离线、纯 RPK 沙箱**性能基准测试与外设自检工具。**同一安装包**自适应小米手环 **9 / 9 Pro / 10 / 10 Pro / 11**（兼容宽屏/圆屏手表档位），采用 `#000000` 纯黑底 + `#262626` 无边框大圆角卡片设计。\n\n- **包名（资源 ID）**：`com.rubbish.perf_bench`\n- **当前版本**：`2.5.2`（`versionCode: 252`）\n- **Release 体积**：`510.92 KB`（19 大类 · 108 项子测试 · 21 个页面）\n- **隐私与权限**：纯离线运行，不联网、不收集个人数据；仅调用 8 个公开安全 Vela API（`router`、`device`、`battery`、`storage`、`file`、`sensor`、`vibrator`、`brightness`）\n\n## 核心功能\n\n- **一键全套跑分 & 自定义预设**：加权几何平均分（`geom-v2`），单大项断点续跑；内置 6 组预设方案与「我的收藏」，支持勾选任意组合运行。\n- **19 大类 · 108 项校验子项**：涵盖 CPU / BigInt / 圆周率、UI 粒子 FPS、软件光栅、存储 I/O（含 1K–1M 块大小曲线与并发画像）、矩阵/DSP、内存带宽、算法内核（A* / 数独等）、JS 负载、解析、哈希编码、压缩（含 LZ4）、分配/GC、定时调度、国密加密（ChaCha20 / AES-128 / SM3 / SM4 / X25519）、物理编码、信号/CV（FFT / Sobel / 滤波）、VM 引擎及 B+Tree/WAL 模拟，关键子项均带精确结果校验。\n- **详细报告与 A/B 对比**：本地最多保留 20 条历史记录，支持 2–4 条叠加对比、显著性判定（|Δ| vs CV%）、六维瓶颈画像与带 SHA-256 校验的文本报告导出（应用沙箱目录）。\n- **外设与实验室工具**：实时监控（`1s / 2s / 5s` 可调）、触摸轨迹与九宫格边缘打卡、11 种屏幕显示图案、加速度计/罗盘/气压计（按设备能力）、马达与亮度自检（退出自动还原）、UI 压测实验室、耐力衰减测试、公开 API 探测矩阵与 WAL 临时文件自动清理。\n\n## v2.5.2 更新内容\n\n- 补全小米手环 10（`M2455B1` / `M2456B1` / `M2457B1`、`o66*`）与手环 11（`M2616B1`、`q66*`）硬件型号识别归桶。\n- 专项修复 `212×520` 跑道屏（及 `192×490` 窄屏）多项布局细节：过绘压测舞台防溢出、显示测试 HUD 改为纵向全宽防裁切、九宫格严格 3 列居中、堆叠按钮 `flex: none` 防高度塌陷、胶囊分页标签防越界、首页弧边留白与其余页面统一。\n\n## 适配设备\n\n| 设备 | 分辨率 | 档位 |\n|---|---|---|\n| 小米手环 9 | `192×490` | 跑道屏（`pill`） |\n| 小米手环 10 / 11 | `212×520` | 跑道屏（`pill`） |\n| 小米手环 9 Pro / 10 Pro | `336×480` | 矩形屏（`rect`） |\n\n## 说明\n\n- 全部跑分为 RPK 沙箱内的 JS/UI **相对合成值**（`geom-v2`，当前基线待真机标定），不等同于系统底层硬件跑分。\n- 首次启动内置用户协议与隐私政策门禁，可在「关于」页随时撤回。\n- 本版本已通过静态审计、2,508 条多屏布局断言、`release`/`debug` 双包校验及手环 10/11 模拟器回归；真机触控边缘与实际得分仍以手环实测为准。\n\n开发者：**@Rubbish** · 页面视觉参考：**@无源流沙**",
     "preview": [
       "media/preview_1_home.webp",
-      "media/preview_3_crypto_physics.webp",
-      "media/preview_2_report_ab.webp",
-      "media/preview_4_hardware_probe.webp"
+      "media/preview_2_report_ab.png",
+      "media/preview_3_crypto_physics.png",
+      "media/preview_4_hardware_probe.png"
     ],
     "icon": "media/logo.png",
-    "cover": "media/cover_1500x1000_3x2.webp",
+    "cover": "media/cover_1200x800_3x2.webp",
     "author": [
       {
         "name": "Rubbish",
@@ -21,15 +21,35 @@
   },
   "links": [],
   "downloads": {
+    "xmb10": {
+      "version": "2.5.2",
+      "file_name": "downloads/com.rubbish.perf_bench.release.2.5.2.rpk",
+      "versionCode": 252
+    },
+    "xmb10nfc": {
+      "version": "2.5.2",
+      "file_name": "downloads/com.rubbish.perf_bench.release.2.5.2.rpk",
+      "versionCode": 252
+    },
     "xmb10p": {
-      "version": "2.0.1",
-      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
-      "versionCode": 201
+      "version": "2.5.2",
+      "file_name": "downloads/com.rubbish.perf_bench.release.2.5.2.rpk",
+      "versionCode": 252
+    },
+    "xmb11": {
+      "version": "2.5.2",
+      "file_name": "downloads/com.rubbish.perf_bench.release.2.5.2.rpk",
+      "versionCode": 252
+    },
+    "xmb11nfc": {
+      "version": "2.5.2",
+      "file_name": "downloads/com.rubbish.perf_bench.release.2.5.2.rpk",
+      "versionCode": 252
     },
     "xmb9p": {
-      "version": "2.0.1",
-      "file_name": "downloads/com.velabench.perf.release.2.0.1.rpk",
-      "versionCode": 201
+      "version": "2.5.2",
+      "file_name": "downloads/com.rubbish.perf_bench.release.2.5.2.rpk",
+      "versionCode": 252
     }
   },
   "ext": {}
